@@ -2,6 +2,7 @@ import React from 'react'
 import StarterImage from '../common/StarterImage'
 import ToimintaInfo from '../components/periaatteet/ToimintaInfo'
 import TurvallisemmanTilanPeriaatteet from '../components/periaatteet/TTPeriaatteet'
+import TapahtumienKayttaytymissannot from '../components/periaatteet/TapahtumienKayttaytymissannot'
 import Yhdenvertaisuus from '../components/periaatteet/Yhdenvertaisuus'
 import usePageStarterImages from '../hooks/usePageStarterImages'
 
@@ -29,6 +30,7 @@ const PeriaatteetPage = () => {
         <ToimintaInfo />
         <TurvallisemmanTilanPeriaatteet />
         <Yhdenvertaisuus />
+        <TapahtumienKayttaytymissannot />
       </div>
     </div>
   )

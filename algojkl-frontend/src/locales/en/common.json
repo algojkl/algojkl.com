@@ -20,7 +20,7 @@
     "links": {
       "board": "BOARD",
       "hallihaku": "BOARD APPLICATIONS",
-      "active": "ACTIVE MEMBERS",
+      "active": "OFFICERS",
       "rules": "RULES",
       "guidelines": "GUIDELINES & ETIQUETTE",
       "vuju": "ANNUAL FESTIVITIES",
@@ -61,7 +61,7 @@
       "board": { "title": "Board | Algo ry", "description": "Meet the board of Algo, the computer science student association at the University of Jyväskylä." },
       "hallihaku": { "title": "Board applications | Algo ry", "description": "Explore Algo's board application and the available board positions." },
       "guidelines": { "title": "Guidelines and etiquette | Algo ry", "description": "Read Algo's association guidelines, event etiquette and practical instructions for members." },
-      "activeMembers": { "title": "Active members | Algo ry", "description": "Meet the active members and volunteers who make Algo's student community and activities happen." },
+      "activeMembers": { "title": "Officers | Algo ry", "description": "Meet Algo's active teams and officer committees and learn about their responsibilities." },
       "principles": { "title": "Equality and operating principles | Algo ry", "description": "Learn about Algo's values, safer-space principles and commitment to an inclusive community." },
       "annualFestivities": { "title": "Annual celebrations etiquette | Algo ry", "description": "Find practical etiquette and information for Algo's annual celebrations and formal events." },
       "documents": { "title": "Documents | Algo ry", "description": "Access official documents and resources published by Algo, the computer science student association in Jyväskylä." },
@@ -353,8 +353,7 @@
       },
       "noImage": "No image",
       "contactIntro": "Psst. if you want to reach the whole board in one message, you can send an email to",
-      "contactMembers": "You can contact individual board members by email at",
-      "staffTitle": "Staff {{year}}"
+      "contactMembers": "You can contact individual board members by email at"
     },
     "jasenedut": {
       "title": "Member benefits",
@@ -615,13 +614,16 @@
       "here": "here"
     },
     "aktiivit": {
-      "alt": "Active members",
-      "title": "WHAT ON EARTH IS AN ACTIVE???",
-      "description": "Active members are members of our guild who want to help and influence the activities of our guild. Active members support our board members with a low threshold.",
-      "rolesTitle": "ACTIVE ROLES",
+      "alt": "Officers",
+      "title": "Officers",
+      "description": "There are many ways to take part in the guild. As an active member, you can join a team or help with individual tasks based on your interests and availability. This does not require a long-term commitment.\n\nIf you would like to take on more regular responsibility, you can apply to become an officer in the recruitment held after the autumn meeting, or be appointed by the board. Officers work in committees established in advance and report to the board member leading their committee. The board may establish new committees when needed.",
+      "teamsTitle": "Active teams",
+      "otherTitle": "Other active roles",
+      "committeesTitle": "Officer committees",
+      "otherStaffTitle": "Other officers",
       "interestedTitle": "Interested?",
-      "interestedDescription": "Apply to become an active by filling in the form below!",
-      "applyButton": "Apply as an Active",
+      "interestedDescription": "Apply to become an officer by filling in the form below!",
+      "applyButton": "Apply as an officer",
       "badgesTitle": "Active badges",
       "teams": [
         {
@@ -671,6 +673,53 @@
           "responsibles": [
             { "nimi": "Communications management", "href": "/hallitus" }
           ]
+        }
+      ],
+      "committees": [
+        {
+          "title": "Events committee",
+          "description": "Supports the board's event coordinators in organising events and may also organise events independently by agreement."
+        },
+        {
+          "title": "Media committee",
+          "description": "Manages the guild's social media together with the board's communications lead. Plans merchandise and maintains the website. Officer roles in the media committee include:",
+          "roles": [
+            "Webmaster",
+            "Graphic designer",
+            "Photographer",
+            "Merchandise coordinator",
+            "Social media coordinator"
+          ]
+        },
+        {
+          "title": "Wellbeing committee",
+          "description": "Supports the board's social affairs lead in planning and organising wellbeing events. The wellbeing committee includes:",
+          "roles": [
+            "Sports coordinator",
+            "Culture coordinator",
+            "Environment coordinator",
+            "Kattila coordinator"
+          ]
+        },
+        {
+          "title": "Corporate relations committee",
+          "description": "Supports the board's corporate relations lead. Officers help find new partners and member benefits, and may also help organise company excursions."
+        },
+        {
+          "title": "Education policy committee",
+          "description": "Education policy officers may work by subject or degree programme, for example. Their role is to support the board's education policy lead in advocacy."
+        },
+        {
+          "title": "Harassment contact committee",
+          "description": "Serves as harassment contacts at guild events and supports maintaining an inclusive guild community."
+        },
+        {
+          "title": "Annual celebrations committee",
+          "description": "Supports the board's project coordinators in planning and organising annual celebration week, the annual gala and sillis."
+        },
+        {
+          "title": "Merit badge committee",
+          "description": "Creates and updates the merit badge regulations."
         }
       ],
       "other": [
@@ -807,7 +856,77 @@
         "We intervene in inappropriate and disruptive behaviour."
       ],
       "equalityTitle": "Equality:",
-      "equality": "Algo strives to create the safest, most reliable, and most equal environment possible for every member. The Universities Act states that universities must provide a safe study environment where everyone has the right to study without experiencing harassment, bullying, or discrimination (Universities Act 41§). Algo ry does not tolerate bullying, discrimination, harassment, or any other improper behaviour at its events in any form. We want to promote a safe and pleasant higher education community for everyone. It is not always possible to avoid bullying or harassment. Therefore, it is absolutely essential to react to bullying situations. At the University of Jyväskylä, you can seek help from Hyvikset, who for example, provide discussion support and guide you forward if needed. Help is also available from JYY's harassment contact persons or from the social policy contact. All information shared is confidential and will not be discussed with anyone without the individual's permission."
+      "equality": "Algo strives to create the safest, most reliable, and most equal environment possible for every member. The Universities Act states that universities must provide a safe study environment where everyone has the right to study without experiencing harassment, bullying, or discrimination (Universities Act 41§). Algo ry does not tolerate bullying, discrimination, harassment, or any other improper behaviour at its events in any form. We want to promote a safe and pleasant higher education community for everyone. It is not always possible to avoid bullying or harassment. Therefore, it is absolutely essential to react to bullying situations. At the University of Jyväskylä, you can seek help from Hyvikset, who for example, provide discussion support and guide you forward if needed. Help is also available from JYY's harassment contact persons or from the social policy contact. All information shared is confidential and will not be discussed with anyone without the individual's permission.",
+      "eventConduct": {
+        "title": "Code of conduct and banning process for student association events",
+        "sections": [
+          {
+            "title": "1. Purpose",
+            "paragraphs": [
+              "These rules are intended to ensure that everyone attending events can feel safe, welcome, and respected."
+            ]
+          },
+          {
+            "title": "2. Scope",
+            "paragraphs": [
+              "These rules apply to all leisure events organised by the student association (e.g. sitsit dinners, social gatherings, excursions, game nights, sauna evenings, annual celebrations, sports events, etc.)."
+            ]
+          },
+          {
+            "title": "3. Responding to violations",
+            "subsections": [
+              {
+                "title": "3.1 Informal interventions",
+                "items": ["Verbal reminder or guidance"]
+              },
+              {
+                "title": "3.2 More serious measures",
+                "items": [
+                  "Removal from the event",
+                  "Suspension of participation"
+                ]
+              },
+              {
+                "title": "3.3 Serious or repeated incidents",
+                "items": [
+                  "A ban from events (for a fixed period or indefinitely)",
+                  "Removal of a participant from an Algo ry event"
+                ]
+              },
+              {
+                "title": "Removing a participant from an event",
+                "paragraphs": [
+                  "A participant may be removed from an event organised by Algo ry by a joint decision of the harassment contact persons, after discussing the situation with the person concerned.",
+                  "Removal may be considered if the person seriously violates Algo ry's safer-space principles or behaves in a way that conflicts with Algo ry's values. It may also be considered if the person repeatedly breaks the rules and norms and does not change their behaviour despite discussions."
+                ],
+                "additionalTitle": "Further guidance on removing a person from an event:",
+                "additionalParagraphs": [
+                  "Disruptive situations should primarily be resolved calmly and respectfully, while taking everyone's safety into account. Removing a person from an event is a last resort, used when safer-space principles are seriously violated or when allowing the situation to continue would endanger the safety or wellbeing of other participants.",
+                  "If the person is behaving appropriately and is not intoxicated, the incident can be discussed with them at the event, explaining the specific reasons for their removal, provided the conversation can take place in a calm setting. The expectation is that the person will agree to leave after the discussion. If a calm one-to-one conversation is not possible, the reasons for the removal will be discussed after the event.",
+                  "If the person is clearly intoxicated, the reasons for removal should be explained briefly once, after which they should be directed to leave the event. Due to their intoxication, they may not be able to discuss the matter at the event. It is also in their interest to discuss it later, so that they can understand the reasons and present their own perspective appropriately. If their ability to function is significantly impaired, assess whether they can get home safely or need medical assistance.",
+                  "If the person is unable to have a civil discussion, the same guidance as for an intoxicated person applies: explain the reason briefly and direct them to leave. Offer them the opportunity to discuss the situation later with a harassment contact person, the event organiser, or the social policy officer.",
+                  "If there is a threat of violence, violence, serious harassment, or a risk to the safety of others, the person may be removed immediately without discussion. If the person is threatening, aggressive, or violent, consider whether the police should be called. Verbal threats may also warrant calling the police. It is important that everyone feels safe while the person is being removed. If the person uses violence against someone, a police report must also be filed. Offer them the opportunity to discuss the situation later with a harassment contact person, the event organiser, or the social policy officer.",
+                  "The harassment contact persons or, where applicable, a security steward will handle the person's removal from the event. Any conversation with an intoxicated, inappropriate, threatening, or aggressive person must always involve two people. If the person is violent or there is a clear threat, additional assistance may be needed. A conversation with a person who is communicating calmly may be held by one person."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Banning people from Algo ry events",
+            "paragraphs": [
+              "The Algo ry board decides on event bans at its meeting. A ban may be considered if the person seriously violates Algo ry's safer-space principles or behaves in a way that conflicts with Algo ry's values. A ban may also be considered if the person repeatedly disregards Algo ry's safer-space principles, values, or event rules."
+            ]
+          },
+          {
+            "title": "Confidentiality and fairness",
+            "items": [
+              "Cases are handled confidentially.",
+              "Everyone is treated fairly and equally.",
+              "Decisions take into account the seriousness of the situation and its circumstances."
+            ]
+          }
+        ]
+      }
     },
     "pestit": {
       "title": "Short descriptions of board roles",
@@ -966,7 +1085,7 @@
   },
   "media": {
     "pageStarters": {
-      "aktiivit": { "desktop": "8.png", "mobile": "9.png" },
+      "aktiivit": { "desktop": "toimari_en.png", "mobile": "toimari_en.png" },
       "dokumentit": { "desktop": "12.png", "mobile": "13.png" },
       "fuksit": { "desktop": "5.png", "mobile": "6.png" },
       "hakijat": { "desktop": "6.png", "mobile": "7.png" },
