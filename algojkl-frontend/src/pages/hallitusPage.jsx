@@ -6,7 +6,6 @@ import usePageStarterImages from '../hooks/usePageStarterImages'
 import { useContentfulData } from '../services/useContentfulData'
 
 import HallitusCard from '../components/HallitusCard/HallitusCard'
-import Toimari from '../components/toimari/Toimari'
 import PestitDescription from '../components/Pestit/PestitDescription'
 import { hallitusOrder } from '../utils/hallitusOrder'
 
@@ -64,14 +63,6 @@ const HallitusPage = () => {
         </div>
       </div>
       <PestitDescription />
-      <div className="toimarit">
-        <h2>{t('pages.hallitus.staffTitle', { year: date })}</h2>
-        <div className="toimarit-grid">
-          {data.toimarit.map((toimari) => (
-            <Toimari key={toimari.id} member={toimari} />
-          ))}
-        </div>
-      </div>
     </div>
   )
 }

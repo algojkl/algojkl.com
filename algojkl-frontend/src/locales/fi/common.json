@@ -19,7 +19,7 @@
     "links": {
       "board": "HALLITUS",
       "hallihaku": "HALLITUSHAKU",
-      "active": "AKTIIVIT",
+      "active": "TOIMIHENKILÖT",
       "rules": "SÄÄNNÖT",
       "guidelines": "OHJESÄÄNNÖT & ETIKETIT",
       "vuju": "VUOSIJUHLAT",
@@ -60,7 +60,7 @@
       "board": { "title": "Hallitus | Algo ry", "description": "Tutustu Jyväskylän yliopiston diplomi-insinööriopiskelijoiden killan, Algon, hallitukseen." },
       "hallihaku": { "title": "Hallitushaku | Algo ry", "description": "Tutustu Algon hallitushakuun ja tarjolla oleviin hallituspesteihin." },
       "guidelines": { "title": "Ohjesäännöt ja etiketti | Algo ry", "description": "Lue Algon ohjesäännöt, tapahtumaetiketti ja jäsenille tarkoitetut käytännön ohjeet." },
-      "activeMembers": { "title": "Aktiivit | Algo ry", "description": "Tutustu aktiiveihin ja vapaaehtoisiin, jotka rakentavat Algon opiskelijayhteisöä ja järjestävät toimintaa." },
+      "activeMembers": { "title": "Toimihenkilöt | Algo ry", "description": "Tutustu Algon aktiivitiimeihin ja toimihenkilötoimikuntiin sekä niiden tehtäviin." },
       "principles": { "title": "Yhdenvertaisuus ja toimintaperiaatteet | Algo ry", "description": "Tutustu Algon arvoihin, turvallisemman tilan periaatteisiin ja sitoutumiseen yhdenvertaiseen yhteisöön." },
       "annualFestivities": { "title": "Vuosijuhlaetiketti | Algo ry", "description": "Lue käytännön ohjeet ja etiketti Algon vuosijuhliin ja muihin akateemisiin juhlatilaisuuksiin." },
       "documents": { "title": "Dokumentit | Algo ry", "description": "Tutustu Algon virallisiin dokumentteihin ja aineistoihin." },
@@ -352,8 +352,7 @@
       },
       "noImage": "Ei kuvaa",
       "contactIntro": "Psst. mikäli haluat tavoittaa koko hallituksen yhdellä viestillä, voit lähettää sähköpostia osoitteeseen",
-      "contactMembers": "Yksittäisiin hallitusjäseniin saat yhteyden sähköpostitse osoitteilla",
-      "staffTitle": "Toimihenkilöt {{year}}"
+      "contactMembers": "Yksittäisiin hallitusjäseniin saat yhteyden sähköpostitse osoitteilla"
     },
     "jasenedut": {
       "title": "Jäsenedut",
@@ -612,13 +611,16 @@
       "previousBoards": "Muut edelliset hallitukset näet",
       "here": "täältä"
     },    "aktiivit": {
-      "alt": "Aktiivit",
-      "title": "MIKÄ IHMEEN AKTIIVI???",
-      "description": "Aktiivit koostuvat kiltamme jäsenistä, jotka haluavat auttaa ja vaikuttaa kiltamme toimintaan. Aktiivit auttavat hallituksemme jäseniä matalalla kynnyksellä.",
-      "rolesTitle": "AKTIIVIEN PESTIT",
+      "alt": "Toimihenkilöt",
+      "title": "Toimihenkilöt",
+      "description": "Killan toimintaan voi osallistua monella tavalla. Aktiivina voit tulla mukaan tiimien toimintaan tai auttaa yksittäisissä tapahtumissa tai muussa killan toiminnassa oman kiinnostuksesi ja aikataulusi mukaan. Osallistuminen ei edellytä pitkäaikaista sitoutumista.\n\nJos haluat ottaa säännöllisempää vastuuta, voit hakea toimihenkilöksi syyskokouksen jälkeen järjestettävässä haussa tai tulla nimetyksi tehtävään hallituksen toimesta. Toimihenkilöt toimivat ennalta nimetyissä toimikunnissa ja raportoivat toiminnastaan toimikuntaa johtavalle hallituksen jäsenelle. Hallitus voi tarvittaessa perustaa uusia toimikuntia.",
+      "teamsTitle": "Aktiivitiimit",
+      "otherTitle": "Muut aktiiviroolit",
+      "committeesTitle": "Toimihenkilötoimikunnat",
+      "otherStaffTitle": "Muut toimihenkilöt",
       "interestedTitle": "Kiinnostuitko?",
-      "interestedDescription": "Hae aktiiviksi täyttämällä alla olevan lomakkeen!",
-      "applyButton": "Hae Aktiiviksi",
+      "interestedDescription": "Hae toimihenkilöksi täyttämällä alla olevan lomakkeen!",
+      "applyButton": "Hae toimihenkilöksi",
       "badgesTitle": "Aktiivimerkit",
       "teams": [
         {
@@ -686,6 +688,53 @@
         },
         {
           "title": "Lisätietoja eri aktiivitehtävistä voi kysyä hallituksen jäseneltä"
+        }
+      ],
+      "committees": [
+        {
+          "title": "Tapahtumatoimikunta",
+          "description": "Tukee hallituksen tapahtumavastaavia tapahtumien järjestämisessä sekä voi järjestää myös itsenäisesti sovittuja tapahtumia."
+        },
+        {
+          "title": "Mediatoimikunta",
+          "description": "Vastaa killan somesta yhdessä hallituksen viestintävastaavan kanssa. Suunnittelee myyntituotteet ja ylläpitää nettisivuja. Toimihenkilöpestejä mediatoimikunnassa ovat:",
+          "roles": [
+            "Webmaster",
+            "Graafikko",
+            "Valokuvaaja",
+            "Kiltatuotevastaava",
+            "Somevastaava"
+          ]
+        },
+        {
+          "title": "Hyvinvointitoimikunta",
+          "description": "Tukee hallituksen sosiaalipoliittista vastaavaa hyvinvointitapahtumien suunnittelussa ja järjestämisessä. Hyvinvointitoimikuntaan kuuluvat:",
+          "roles": [
+            "Liikuntavastaava",
+            "Kulttuurivastaava",
+            "Ympäristövastaava",
+            "Kattila-vastaava"
+          ]
+        },
+        {
+          "title": "Yrityssuhdetoimikunta",
+          "description": "Tukee hallituksen yrityssuhdevastaavaa. Toimihenkilöt auttavat etsimään uusia yhteistyökumppaneita ja jäsenetuja. Toimihenkilöt voivat myös olla mukana järjestämässä yritysexcursioita."
+        },
+        {
+          "title": "Kopotoimikunta",
+          "description": "Koulutuspoliittiset toimihenkilöt voivat toimia esimerkiksi oppiaineittain tai tutkinto-ohjelmittain. Toimihenkilöiden tehtävä on tukea koulutuspoliittista vastaavaa edunvalvonnassa."
+        },
+        {
+          "title": "Häirintäyhdyshenkilötoimikunta",
+          "description": "Toimii killan tapahtumissa häirintäyhdyshenkilöinä ja tukee inklusiivisen kiltatoiminnan säilymistä."
+        },
+        {
+          "title": "Vuosijuhlatoimikunta",
+          "description": "Tukee hallituksen projektivastaavia vujuviikon, vuosijuhlien ja silliksen suunnittelussa ja järjestämisessä."
+        },
+        {
+          "title": "Ansiomerkkitoimikunta",
+          "description": "Vastaa ansiomerkkisäännöstön luomisesta ja päivittämisestä."
         }
       ]
     },
@@ -804,7 +853,77 @@
         "Puutumme asiattomaan ja häiritsevään käytökseen."
       ],
       "equalityTitle": "Yhdenvertaisuus:",
-      "equality": "Algo pyrkii luomaan jäsenilleen mahdollisimman turvallisen, luotettavan sekä yhdenvertaisen ympäristön jokaiselle jäsenelleen. Yliopistolakiin on kirjattu, että yliopiston tulee tarjota turvallinen opiskeluympäristö, jossa jokaisella on oikeus opiskella kokematta häirintää, kiusaamista ja syrjintää (Yliopistolaki 41§). Algo ry ei suvaitse tapahtumissaan kiusaamista, syrjimistä, häirintää tai muuta epäasiallista käytöstä missään muodossa. Haluamme olla edistämässä kaikille turvallista ja viihtyisää korkeakouluyhteisöä. Kiusaamiselta tai häirinnältä ei aina voi välttyä. Täten on ehdottoman tärkeää reagoida kiusaamistilanteisiin. Jyväskylän yliopistossa voit hakea apua esimerkiksi Hyviksiltä, jotka tarjoavat keskusteluapua ja ohjaavat tarvittaessa eteenpäin. Apua tarjoavat myös JYY:n häirintäyhteyshenkilöt tai sopo. Kaikki jaettu tieto on luottamuksellista, eikä siitä puhuta kenellekään ilman asianomaisen lupaa."
+      "equality": "Algo pyrkii luomaan jäsenilleen mahdollisimman turvallisen, luotettavan sekä yhdenvertaisen ympäristön jokaiselle jäsenelleen. Yliopistolakiin on kirjattu, että yliopiston tulee tarjota turvallinen opiskeluympäristö, jossa jokaisella on oikeus opiskella kokematta häirintää, kiusaamista ja syrjintää (Yliopistolaki 41§). Algo ry ei suvaitse tapahtumissaan kiusaamista, syrjimistä, häirintää tai muuta epäasiallista käytöstä missään muodossa. Haluamme olla edistämässä kaikille turvallista ja viihtyisää korkeakouluyhteisöä. Kiusaamiselta tai häirinnältä ei aina voi välttyä. Täten on ehdottoman tärkeää reagoida kiusaamistilanteisiin. Jyväskylän yliopistossa voit hakea apua esimerkiksi Hyviksiltä, jotka tarjoavat keskusteluapua ja ohjaavat tarvittaessa eteenpäin. Apua tarjoavat myös JYY:n häirintäyhteyshenkilöt tai sopo. Kaikki jaettu tieto on luottamuksellista, eikä siitä puhuta kenellekään ilman asianomaisen lupaa.",
+      "eventConduct": {
+        "title": "Ainejärjestön tapahtumien käyttäytymissäännöt ja porttikieltoprosessi",
+        "sections": [
+          {
+            "title": "1. Tavoite",
+            "paragraphs": [
+              "Näiden sääntöjen tarkoituksena on varmistaa, että kaikki tapahtumiin osallistuvat voivat kokea olonsa turvalliseksi, tervetulleeksi ja kunnioitetuksi."
+            ]
+          },
+          {
+            "title": "2. Soveltaminen",
+            "paragraphs": [
+              "Sääntöjä sovelletaan kaikkiin ainejärjestön järjestämiin vapaa-ajan tapahtumiin (esim. sitsit, illanvietot, excursiot, peli-illat, saunaillat, vuosijuhlat, liikuntatapahtumat jne.)."
+            ]
+          },
+          {
+            "title": "3. Rikkomuksiin puuttuminen",
+            "subsections": [
+              {
+                "title": "3.1 Kevyet puuttumistoimet",
+                "items": ["Suullinen huomautus tai ohjeistus"]
+              },
+              {
+                "title": "3.2 Vakavammat toimenpiteet",
+                "items": [
+                  "Poistaminen tapahtumasta",
+                  "Osallistumisen keskeytys"
+                ]
+              },
+              {
+                "title": "3.3 Vakavat tai toistuvat tapaukset",
+                "items": [
+                  "Porttikielto (määräaikainen tai toistaiseksi)",
+                  "Osallistujan poistaminen Algo ry:n tapahtumasta"
+                ]
+              },
+              {
+                "title": "Osallistujan poistaminen tapahtumasta",
+                "paragraphs": [
+                  "Osallistuja voidaan poistaa Algo ry:n järjestämästä tapahtumasta häirintäyhdyshenkilöiden yhteisellä päätöksellä asianomaisen kanssa tilanteesta käydyn keskustelun jälkeen.",
+                  "Osallistujan poistamista tapahtumasta voidaan harkita, jos asianomainen rikkoo törkeästi Algo ry:n turvallisen tilan periaatteita tai Algo ry:n arvojen vastaista käyttäytymistä toiminnallaan. Asiaa voidaan myös harkita, jos asianomainen rikkoo sääntöjä ja normeja jatkuvasti eikä muuta käytöstään keskusteluista huolimatta."
+                ],
+                "additionalTitle": "Lisäohjeet henkilön poistamiseen tapahtumasta:",
+                "additionalParagraphs": [
+                  "Ensisijaisesti pyritään ratkaisemaan häiriötilanteet rauhallisesti, kunnioittavasti ja kaikkien osapuolten turvallisuus huomioiden. Henkilön poistaminen tapahtumasta on viimesijainen keino, jota käytetään, kun turvallisen tilan periaatteita rikotaan vakavasti tai tilanteen jatkuminen vaarantaa muiden osallistujien turvallisuuden tai hyvinvoinnin.",
+                  "Jos henkilö on asiallinen eikä päihtynyt, häirintätilanteesta voidaan keskustella hänen kanssaan heti tapahtumassa kertoen tarkat perustelut tapahtumasta poistamiselle, mikäli keskustelun pystyy käymään rauhallisessa tilassa. Oletuksena henkilö suostuu poistumaan keskustelun jälkeen paikalta. Jos keskustelua ei pysty käymään kaksin rauhallisessa tilassa, tapahtumasta poistamisen syyt käydään myöhemmin tapahtuman jälkeen läpi.",
+                  "Jos henkilö on selkeästi päihtynyt, tapahtumasta poistamisen syyt käydään kerran lyhyesti läpi hänen kanssaan, minkä jälkeen henkilö ohjataan poistumaan tapahtumasta. Päihtymystilan vuoksi henkilö ei ole kykenevä keskustelemaan asiasta tapahtumassa ja on myös hänen oikeuksiensa mukaista käydä keskustelu myöhemmin läpi, jotta hän voi ymmärtää syyt ja kertoa oman näkemyksensä asiallisesti. Mikäli henkilön toimintakyky on merkittävästi alentunut, arvioidaan turvallinen kotiin pääsy tai mahdollinen terveydenhuollon tarve.",
+                  "Jos henkilö ei pysty käymään keskustelua asiallisesti, pätevät samat ohjeet kuin päihtyneen kanssa: syy kerrotaan lyhyesti ja henkilöä ohjataan poistumaan paikalta. Henkilölle tarjotaan mahdollisuus käydä tilanne myöhemmin läpi häirintäyhdyshenkilön, tapahtuman järjestäjän tai sosiaalipoliittisen vastaavan kanssa.",
+                  "Tilanteissa, joissa esiintyy väkivallan uhkaa, väkivaltaa, vakavaa häirintää tai muiden turvallisuuden vaarantumista, henkilön poistaminen voidaan toteuttaa välittömästi ilman keskustelua. Jos henkilö on uhkaava, aggressiivinen tai väkivaltainen, on syytä arvioida, kutsutaanko paikalle poliisi. Myös sanallinen uhkailu riittää siihen, että voi olla tarpeen pyytää paikalle poliisi. On tärkeää, että kaikki osapuolet kokevat olonsa turvalliseksi henkilön poistamisen aikana. Mikäli henkilö kohdistaa väkivaltaa toisiin henkilöihin, tulee tehdä myös rikosilmoitus. Henkilölle tarjotaan mahdollisuus käydä tilanne myöhemmin läpi häirintäyhdyshenkilön, tapahtuman järjestäjän tai sosiaalipoliittisen vastaavan kanssa.",
+                  "Häirintäyhdyshenkilöt tai mahdollinen järjestyksenvalvoja hoitaa henkilön poistamisen tapahtumasta. Keskusteluun päihtyneen, epäasiallisen tai uhkaavan/aggressiivisen henkilön kanssa osallistuu aina kaksi henkilöä. Jos henkilö on väkivaltainen tai tilanteessa on selkeä uhka, voi olla tarpeen pyytää tilanteeseen enemmän apua. Asiallisesti keskustelevan henkilön kanssa keskustelu voidaan käydä yksin."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Porttikiellon antaminen Algo ry:n tapahtumiin",
+            "paragraphs": [
+              "Porttikiellon antamisesta tapahtumiin päättää Algo ry:n hallitus kokouksessaan. Porttikiellon antamista voidaan harkita, jos asianomainen rikkoo törkeästi Algo ry:n turvallisen tilan periaatteita tai Algo ry:n arvoja käytöksellään. Porttikieltoa voidaan myös harkita, jos asianomainen toistuvasti laiminlyö Algo ry:n turvallisen tilan periaatteita, arvoja tai tapahtumien sääntöjä."
+            ]
+          },
+          {
+            "title": "Luottamuksellisuus ja oikeudenmukaisuus",
+            "items": [
+              "Tapaukset käsitellään luottamuksellisesti.",
+              "Kaikkia kohdellaan tasapuolisesti ja yhdenvertaisesti.",
+              "Päätöksissä huomioidaan tilanteen vakavuus ja olosuhteet."
+            ]
+          }
+        ]
+      }
     },
     "pestit": {
       "title": "Lyhyet kuvaukset hallituspesteistä",
@@ -963,7 +1082,7 @@
   },
   "media": {
     "pageStarters": {
-      "aktiivit": { "desktop": "7.jpg", "mobile": "9.png" },
+      "aktiivit": { "desktop": "toimari.png", "mobile": "toimari.png" },
       "dokumentit": { "desktop": "11.jpg", "mobile": "13.png" },
       "fuksit": { "desktop": "4.jpg", "mobile": "6.png" },
       "hakijat": { "desktop": "5.jpg", "mobile": "7.png" },
