@@ -1,7 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
-import { aktiivimerkit } from '../PageData/aktiivitData'
 import Toimari from '../components/toimari/Toimari'
 import usePageStarterImages from '../hooks/usePageStarterImages'
 import { useContentfulData } from '../services/useContentfulData'
@@ -86,34 +85,10 @@ const groupToimarit = (toimarit, committees) => {
   return { groups, ungrouped }
 }
 
-/**
- * AktiiviPage-komponentti
- * Tämä komponentti esittelee Algon aktiivitiimit ja toimihenkilötoimikunnat.
- * Se sisältää seuraavat osiot:
- * 1. Aloituskuva (StarterImage) eri laitteille
- * 2. Johdanto toimihenkilöihin
- * 3. Aktiivitiimit, muut aktiiviroolit ja toimihenkilötoimikunnat
- * 4. Hakeutumiskutsu toimihenkilöksi
- * 5. Aktiivimerkit
- *
- * Käytetyt luokat:
- * - aktiivi: koko sivun container
- * - aktiivi-container: pääsisältöalue
- * - aktiivi-start: johdantoaktiivit-osio
- * - aktiivi-pestit: aktiivien pestit-osio
- * - aktiivi-consent: hakeutumiskutsu-osio
- * - aktiivi-container-merkit: aktiivimerkkejä esittelevä osio
- *
- * Data tuodaan PageData/aktiivitData.js -tiedostosta.
- * Jos tarvitsee muokata esim. tiimien tietoja tai aktiivimerkkejä,
- * se onnistuu muokkaamalla kyseistä tiedostoa.
- */
 const AktiiviPage = () => {
   const { t } = useTranslation('common')
   const starterImages = usePageStarterImages('aktiivit')
   const { data, isLoading, error } = useContentfulData()
-  const teams = t('pages.aktiivit.teams', { returnObjects: true })
-  const otherRoles = t('pages.aktiivit.other', { returnObjects: true })
   const committees = t('pages.aktiivit.committees', { returnObjects: true })
 
   const { groups: committeeGroups, ungrouped } = groupToimarit(
@@ -135,54 +110,6 @@ const AktiiviPage = () => {
         </div>
 
         <div className="aktiivi-pestit">
-          <section className="aktiivi-section">
-            <h2>{t('pages.aktiivit.teamsTitle')}</h2>
-            <ul className="aktiivi-role-list">
-              {teams.map((tiimi, idx) => (
-                <li key={idx}>
-                  <strong>{tiimi.title}</strong>
-                  <ul>
-                    {tiimi.tasks.map((task, i) => (
-                      <li key={i}>
-                        {task.title}
-                        {task.subTasks && (
-                          <ul>
-                            {task.subTasks.map((st, j) => (
-                              <li key={j}>{st}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    ))}
-                    {tiimi.responsibles?.map((v, k) => (
-                      <li key={k}>
-                        {v.href ? <a href={v.href}>{v.nimi}</a> : v.nimi}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="aktiivi-section">
-            <h2>{t('pages.aktiivit.otherTitle')}</h2>
-            <ul className="aktiivi-role-list">
-              {otherRoles.map((role, idx) => (
-                <li key={idx}>
-                  <strong>{role.title}</strong>
-                  {role.subTasks && (
-                    <ul>
-                      {role.subTasks.map((task, taskIdx) => (
-                        <li key={taskIdx}>{task}</li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-
           <section className="aktiivi-section aktiivi-officer-section">
             <h2>{t('pages.aktiivit.committeesTitle')}</h2>
             {isLoading && <p>{t('pages.hallitus.loading')}</p>}
@@ -191,6 +118,12 @@ const AktiiviPage = () => {
               {committeeGroups.map((committee, idx) => (
                 <li key={idx}>
                   <strong>{committee.title}</strong>
+                  {committee.lead && (
+                    <p>
+                      <strong>{t('pages.aktiivit.committeeLead')}:</strong>{' '}
+                      {committee.lead}
+                    </p>
+                  )}
                   <p>{committee.description}</p>
                   {committee.roles && (
                     <ul>
@@ -231,15 +164,6 @@ const AktiiviPage = () => {
               {t('pages.aktiivit.applyButton')}
             </a>
           </button>
-        </div>
-
-        <div className="aktiivi-container-merkit">
-          <h2>{t('pages.aktiivit.badgesTitle')}</h2>
-          <div className="aktiivit-container-merkit-background">
-            {aktiivimerkit.map((src, idx) => (
-              <img key={idx} src={src} alt={`aktiivi_${idx}`} />
-            ))}
-          </div>
         </div>
       </div>
     </div>

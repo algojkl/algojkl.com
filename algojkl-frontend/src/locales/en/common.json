@@ -61,7 +61,7 @@
       "board": { "title": "Board | Algo ry", "description": "Meet the board of Algo, the computer science student association at the University of Jyväskylä." },
       "hallihaku": { "title": "Board applications | Algo ry", "description": "Explore Algo's board application and the available board positions." },
       "guidelines": { "title": "Guidelines and etiquette | Algo ry", "description": "Read Algo's association guidelines, event etiquette and practical instructions for members." },
-      "activeMembers": { "title": "Officers | Algo ry", "description": "Meet Algo's active teams and officer committees and learn about their responsibilities." },
+      "activeMembers": { "title": "Officers | Algo ry", "description": "Meet Algo's officer committees and learn about their responsibilities." },
       "principles": { "title": "Equality and operating principles | Algo ry", "description": "Learn about Algo's values, safer-space principles and commitment to an inclusive community." },
       "annualFestivities": { "title": "Annual celebrations etiquette | Algo ry", "description": "Find practical etiquette and information for Algo's annual celebrations and formal events." },
       "documents": { "title": "Documents | Algo ry", "description": "Access official documents and resources published by Algo, the computer science student association in Jyväskylä." },
@@ -616,72 +616,22 @@
     "aktiivit": {
       "alt": "Officers",
       "title": "Officers",
-      "description": "There are many ways to take part in the guild. As an active member, you can join a team or help with individual tasks based on your interests and availability. This does not require a long-term commitment.\n\nIf you would like to take on more regular responsibility, you can apply to become an officer in the recruitment held after the autumn meeting, or be appointed by the board. Officers work in committees established in advance and report to the board member leading their committee. The board may establish new committees when needed.",
-      "teamsTitle": "Active teams",
-      "otherTitle": "Other active roles",
+      "description": "You can apply to become an officer in the recruitment held after the autumn meeting, or be appointed by the board. Officers work in committees established in advance and report to the board member leading their committee. The board may establish new committees when needed.",
       "committeesTitle": "Officer committees",
+      "committeeLead": "Responsible board role",
       "otherStaffTitle": "Other officers",
       "interestedTitle": "Interested?",
       "interestedDescription": "Apply to become an officer by filling in the form below!",
       "applyButton": "Apply as an officer",
-      "badgesTitle": "Active badges",
-      "teams": [
-        {
-          "title": "Events team",
-          "tasks": [
-            {
-              "title": "Planning and organizing events",
-              "subTasks": [
-                "Includes arranging and organizing the event venue and general event planning"
-              ]
-            },
-            { "title": "Designing event badges" },
-            { "title": "Organizing sports events" },
-            { "title": "Maintains the events team" }
-          ],
-          "responsibles": [
-            { "nimi": "Event coordinator(s)", "href": "/hallitus" }
-          ]
-        },
-        {
-          "title": "Corporate collaboration team",
-          "tasks": [
-            {
-              "title": "Contacting and acquiring companies",
-              "subTasks": [
-                "Also includes obtaining small one-off sponsors"
-              ]
-            },
-            { "title": "Maintains the corporate collaboration team" }
-          ],
-          "responsibles": [
-            { "nimi": "Corporate relations management", "href": "/hallitus" }
-          ]
-        },
-        {
-          "title": "Social media and communication team",
-          "tasks": [
-            {
-              "title": "Maintaining social media channels",
-              "subTasks": ["Instagram & TikTok"]
-            },
-            { "title": "Capturing events" },
-            { "title": "Promoting the guild" },
-            { "title": "Guild member communication by email" },
-            { "title": "Maintains the social media and communication team" }
-          ],
-          "responsibles": [
-            { "nimi": "Communications management", "href": "/hallitus" }
-          ]
-        }
-      ],
       "committees": [
         {
           "title": "Events committee",
+          "lead": "Event coordinators",
           "description": "Supports the board's event coordinators in organising events and may also organise events independently by agreement."
         },
         {
           "title": "Media committee",
+          "lead": "Communications lead",
           "description": "Manages the guild's social media together with the board's communications lead. Plans merchandise and maintains the website. Officer roles in the media committee include:",
           "roles": [
             "Webmaster",
@@ -693,6 +643,7 @@
         },
         {
           "title": "Wellbeing committee",
+          "lead": "Social affairs lead",
           "description": "Supports the board's social affairs lead in planning and organising wellbeing events. The wellbeing committee includes:",
           "roles": [
             "Sports coordinator",
@@ -703,41 +654,27 @@
         },
         {
           "title": "Corporate relations committee",
+          "lead": "Corporate relations lead",
           "description": "Supports the board's corporate relations lead. Officers help find new partners and member benefits, and may also help organise company excursions."
         },
         {
           "title": "Education policy committee",
+          "lead": "Education policy lead",
           "description": "Education policy officers may work by subject or degree programme, for example. Their role is to support the board's education policy lead in advocacy."
         },
         {
           "title": "Harassment contact committee",
+          "lead": "Social affairs lead",
           "description": "Serves as harassment contacts at guild events and supports maintaining an inclusive guild community."
         },
         {
           "title": "Annual celebrations committee",
+          "lead": "Project coordinators",
           "description": "Supports the board's project coordinators in planning and organising annual celebration week, the annual gala and sillis."
         },
         {
           "title": "Merit badge committee",
           "description": "Creates and updates the merit badge regulations."
-        }
-      ],
-      "other": [
-        { "title": "Equality representative at events" },
-        {
-          "title": "Festival team",
-          "subTasks": ["Organizing Vappu and annual celebrations"]
-        },
-        {
-          "title": "Webmaster",
-          "subTasks": [
-            "Updating and maintaining the website",
-            "Maintaining subdomain applications",
-            "Maintaining the server"
-          ]
-        },
-        {
-          "title": "More information about various active tasks can be asked from a board member"
         }
       ]
     },
