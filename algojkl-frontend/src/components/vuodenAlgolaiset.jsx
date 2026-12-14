@@ -2,20 +2,19 @@ import React from 'react'
 
 const VuodenAlgolaiset = ({ people }) => {
   return (
-    <div>
-      <ul className="vuoden-algolainen-container">
-        {people.map((person) => (
-          <li key={person.year} className="vuoden-algolainen">
-            {person.image && (
-              <img src={person.image} alt={person.name} width={300} />
-            )}
-            <div className="name-container">
-              <strong>{person.year}:</strong> {person.name}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="honour-awards">
+      {people.map((person) => (
+        <li key={person.year} className="honour-award">
+          {person.image && (
+            <img src={person.image} alt={person.name} loading="lazy" />
+          )}
+          <div className="honour-award-caption">
+            <span>{person.year}</span>
+            <strong>{person.name}</strong>
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }
 

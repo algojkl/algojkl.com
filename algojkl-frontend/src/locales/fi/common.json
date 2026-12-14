@@ -47,7 +47,9 @@
     "joinButton": "LIITY JÄSENEKSI"
   },
   "a11y": {
-    "skipToContent": "Siirry pääsisältöön"
+    "skipToContent": "Siirry pääsisältöön",
+    "onThisPage": "Tällä sivulla",
+    "goToSlide": "Siirry kuvaan {{number}}"
   },
   "seo": {
     "defaultTitle": "Algo ry | Tietoteekkarikilta",
@@ -179,7 +181,7 @@
     "fuksit": {
       "alt": "Fuksit",
       "title": "Heippa teekkarifuksi!",
-      "subtitle": "Teekkarifuksi* ~: cd /fuksisyksy",
+      "subtitle": "Teekkarifuksi* ~: cd fuksisyksy/",
       "typewriter": "*Teekkarifuksi on ensimmäistä vuotta opiskeleva henkilö, joka teekkarikasteen suoritettuuan voi kutsua itseään teekkariksi.",
       "loading": "Ladataan...",
       "error": "Virhe ladattaessa tietoja!",
@@ -381,6 +383,17 @@
     },
     "home": {
       "introText": "Algo ry on vuonna 2022 perustettu kilta, joka yhdistää Jyväskylän yliopiston tieto- ja ohjelmistotekniikan sekä teknologiajohtamisen opiskelijat.",
+      "commands": {
+        "title": "AlgoWeb$:",
+        "hint": "Valitse komento edetäksesi.",
+        "events": "algo --tapahtumat",
+        "eventsDescription": "Löydä seuraava tapahtumasi",
+        "guild": "algo --toimihenkilot",
+        "guildDescription": "Tutustu toimihenkilöihin",
+        "join": "algo --liity",
+        "joinDescription": "Liity jäseneksi Kide.appissa",
+        "newTab": "(avautuu uuteen välilehteen)"
+      },
       "upcomingEvents": "TULEVAT TAPAHTUMAT",
       "diamondPartners": "TIMANTTIKUMPPANIT"
     },    "saannot": {
@@ -604,10 +617,18 @@
     },
     "kunniagalleria": {
       "alt": "Kunniagalleria",
+      "intro": "Ihmiset, jotka ovat jättäneet jälkensä Algoon.",
+      "honoraryNav": "Kunniajäsenet",
+      "yearlyNav": "Vuoden Algolaiset",
+      "foundersNav": "Perustajat",
+      "foundersDescription": "Tästä kaikki alkoi. Algon perustajajäsenet ja ensimmäinen hallitus loivat pohjan yhteisöllemme.",
+      "archiveLabel": "ALGON ARKISTO",
+      "archiveDescription": "Tutustu myös vanhoihin hallituksiin ja Algon tekijöihin vuosien varrelta.",
+      "archiveLink": "Edelliset hallitukset",
       "honoraryTitle": "Algo ry:n kunniajäsenet",
       "honoraryDescription": "Kunniajäsen on killan toimintaa erityisen ansiokkaasti tukenut henkilö. Kunniajäsenyys on Algon korkein kunnianosoitus.",
       "yearlyTitle": "Vuoden Algolainen -palkinnon voittajat",
-      "yearlyDescription": "Vuoden algolainen on jäsenten äänestyksessä päättämä, joka on osoittanut merkittävää kiinnostusta yhdistyksen toimintaa kohtaan ja edistänyt jäsenten välistä yhteishenkeä.",
+      "yearlyDescription": "Vuoden Algolainen valitaan jäsenten äänestyksellä. Palkinnon saaja on osoittanut merkittävää kiinnostusta yhdistyksen toimintaa kohtaan ja edistänyt jäsenten välistä yhteishenkeä.",
       "previousBoards": "Muut edelliset hallitukset näet",
       "here": "täältä"
     },    "aktiivit": {
@@ -971,6 +992,7 @@
       "empty": "Tällä hetkellä ei ole aktiivisia rekrytointeja."
     },
     "prevHalli": {
+      "title": "Entiset hallitukset",
       "boardTitle": "Hallitus {{year}}"
     },
     "salaisuudet": {

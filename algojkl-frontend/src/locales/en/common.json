@@ -48,7 +48,9 @@
     "joinButton": "BECOME A MEMBER"
   },
   "a11y": {
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "onThisPage": "On this page",
+    "goToSlide": "Go to slide {{number}}"
   },
   "seo": {
     "defaultTitle": "Algo ry | Computer science student association in Jyväskylä",
@@ -180,7 +182,7 @@
     "fuksit": {
       "alt": "Freshmen",
       "title": "Hi there, new teekkari freshman!",
-      "subtitle": "Teekkari freshman* ~: cd /fuksisyksy",
+      "subtitle": "Teekkari freshman* ~: cd fuksisyksy/",
       "typewriter": "*A teekkari freshman is a person in their first year of studies, who after completing the teekkari initiation can call themselves a teekkari.",
       "loading": "Loading...",
       "error": "Error loading data!",
@@ -382,6 +384,17 @@
     },
     "home": {
       "introText": "Algo ry is a guild founded in 2022 that brings together students of information and software engineering as well as technology management at the University of Jyväskylä.",
+      "commands": {
+        "title": "AlgoWeb$:",
+        "hint": "Click a command and dive deeper.",
+        "events": "algo --events",
+        "eventsDescription": "Find your next event",
+        "guild": "algo --officers",
+        "guildDescription": "Meet the officers",
+        "join": "algo --join",
+        "joinDescription": "Become a member on Kide.app",
+        "newTab": "(opens in a new tab)"
+      },
       "upcomingEvents": "UPCOMING EVENTS",
       "diamondPartners": "DIAMOND PARTNERS"
     },
@@ -606,6 +619,14 @@
     },
     "kunniagalleria": {
       "alt": "Hall of fame",
+      "intro": "The people who have left their mark on Algo.",
+      "honoraryNav": "Honorary members",
+      "yearlyNav": "Algolainen of the Year",
+      "foundersNav": "Founders",
+      "foundersDescription": "This is where it all began. Algo's founding members and first board laid the groundwork for our community.",
+      "archiveLabel": "THE ALGO ARCHIVE",
+      "archiveDescription": "Discover the later boards and the people behind Algo over the years.",
+      "archiveLink": "Previous boards",
       "honoraryTitle": "Algo ry honorary members",
       "honoraryDescription": "An honorary member is a person who has supported the guild's activities in an especially praiseworthy way. Honorary membership is Algo's highest honour.",
       "yearlyTitle": "Winners of the Year Algolainen award",
@@ -974,6 +995,7 @@
       "empty": "There are no active job postings at the moment."
     },
     "prevHalli": {
+      "title": "Former boards",
       "boardTitle": "Board {{year}}"
     },
     "salaisuudet": {

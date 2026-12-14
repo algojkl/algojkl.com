@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import usePageStarterImages from '../hooks/usePageStarterImages'
 
 /**
@@ -9,8 +10,8 @@ import usePageStarterImages from '../hooks/usePageStarterImages'
  * @param {string} props.title - Osion otsikko
  * @param {JSX.Element} props.content - Osion sisältö JSX-muodossa
  */
-const Section = ({ title, content }) => (
-  <div className="rekisteri-section">
+const Section = ({ id, title, content }) => (
+  <div className="rekisteri-section" id={id}>
     <h2>{title}</h2>
     <p>{content}</p>
   </div>
@@ -36,11 +37,16 @@ const RekisteriselostePage = () => {
       />
       <div className="seloste-container">
         <h1>{t('pages.rekisteriseloste.title')}</h1>
+        <SectionNavigation title={t('pages.rekisteriseloste.title')} items={sections.map((section, index) => ({
+          id: `privacy-${index + 1}`,
+          label: section.title,
+        }))}>
         <div className="seloste-container-items">
           {sections.map((section, idx) => (
-            <Section key={idx} title={section.title} content={section.content} />
+            <Section key={idx} id={`privacy-${idx + 1}`} title={section.title} content={section.content} />
           ))}
         </div>
+        </SectionNavigation>
       </div>
     </div>
   )

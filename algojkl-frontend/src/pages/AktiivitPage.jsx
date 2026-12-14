@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import Toimari from '../components/toimari/Toimari'
 import usePageStarterImages from '../hooks/usePageStarterImages'
 import { useContentfulData } from '../services/useContentfulData'
@@ -109,6 +110,16 @@ const AktiiviPage = () => {
           <p>{t('pages.aktiivit.description')}</p>
         </div>
 
+        <SectionNavigation title={t('pages.aktiivit.title')} items={[
+          ...committeeGroups.map((committee, index) => ({
+            id: `committee-${index + 1}`,
+            label: committee.title,
+          })),
+          ...(ungrouped.length > 0
+            ? [{ id: 'other-staff', label: t('pages.aktiivit.otherStaffTitle') }]
+            : []),
+          { id: 'get-involved', label: t('pages.aktiivit.interestedTitle') },
+        ]}>
         <div className="aktiivi-pestit">
           <section className="aktiivi-section aktiivi-officer-section">
             <h2>{t('pages.aktiivit.committeesTitle')}</h2>
@@ -116,7 +127,7 @@ const AktiiviPage = () => {
             {error && <p role="alert">{t('pages.hallitus.error')}</p>}
             <ul className="aktiivi-role-list">
               {committeeGroups.map((committee, idx) => (
-                <li key={idx}>
+                <li key={idx} id={`committee-${idx + 1}`}>
                   <strong>{committee.title}</strong>
                   {committee.lead && (
                     <p>
@@ -143,7 +154,7 @@ const AktiiviPage = () => {
               ))}
             </ul>
             {ungrouped.length > 0 && (
-              <div className="aktiivi-ungrouped-staff">
+              <div className="aktiivi-ungrouped-staff" id="other-staff">
                 <h3>{t('pages.aktiivit.otherStaffTitle')}</h3>
                 <div className="toimarit-grid">
                   {ungrouped.map((member) => (
@@ -156,15 +167,14 @@ const AktiiviPage = () => {
         </div>
         <br />
 
-        <div className="aktiivi-consent">
+        <div className="aktiivi-consent" id="get-involved">
           <h3>{t('pages.aktiivit.interestedTitle')}</h3>
           <p>{t('pages.aktiivit.interestedDescription')}</p>
-          <button className="aktiivit-button">
-            <a href="https://forms.gle/iwLcCpC3bscAhbhN8">
-              {t('pages.aktiivit.applyButton')}
-            </a>
-          </button>
+          <a className="aktiivit-button" href="https://forms.gle/iwLcCpC3bscAhbhN8">
+            {t('pages.aktiivit.applyButton')}
+          </a>
         </div>
+        </SectionNavigation>
       </div>
     </div>
   )

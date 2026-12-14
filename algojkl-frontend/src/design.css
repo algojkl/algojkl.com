@@ -1,0 +1,1450 @@
+/*
+ * Algo's visual language: warm paper, pink highlighter and ink.
+ * The existing component styles provide layout and interaction behaviour;
+ * these shared tokens and treatments bring the different pages together.
+ */
+:root {
+  color-scheme: light;
+  --color-background: #fffdfa;
+  --color-surface: #f8f3eb;
+  --color-navigation-surface: #f8f3eb;
+  --color-surface-strong: #292524;
+  --color-primary: #fbbebd;
+  --color-primary-strong: #f5aaa9;
+  --color-text: #292524;
+  --color-text-strong: #292524;
+  --color-muted: #625a57;
+  --color-border: #ded4cc;
+  --color-shadow: rgba(57, 39, 36, 0.08);
+  --shadow-soft: 0 12px 35px var(--color-shadow);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --font-body: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+  --page-title-size: clamp(1.7rem, 2.8vw, 2.75rem);
+  --page-width: 76rem;
+  --page-gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #a93e59;
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+  overflow-wrap: anywhere;
+}
+
+main {
+  min-height: 45vh;
+  counter-reset: page-section;
+}
+
+/* A compact, quiet masthead lets the photography and content lead. */
+.navigation {
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+.navigation-inner {
+  max-width: 100rem;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0.75rem var(--page-gutter);
+}
+
+@media (min-width: 1101px) {
+  .navigation-inner {
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding-inline: clamp(1rem, 3vw, 3rem);
+  }
+
+  .right-section {
+    margin-left: 0;
+  }
+}
+
+.kilta {
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+}
+
+.logo-link img {
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+}
+
+.kilta-wordmark-suffix {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.social {
+  gap: 2px;
+}
+
+.social a:hover {
+  background: var(--color-primary);
+}
+
+.right-section .desktop-menu > li > a,
+.right-section .dropdown-button {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.right-section .desktop-menu > li > a::after,
+.right-section .dropdown-button::after {
+  height: 3px;
+  background: #e7878c;
+}
+
+.language-toggle {
+  border: 1px solid var(--color-border);
+  background: #fffdfa;
+}
+
+.language-toggle button.active {
+  box-shadow: none;
+}
+
+.join-button-cta, .jasen_nappi {
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.dropdown-content, .mobile-menu-panel {
+  box-shadow: 0 18px 50px rgba(41, 37, 36, 0.16);
+}
+
+/* Images are artwork in their own right and often include lettering. */
+.starter {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.carousel {
+  background: var(--color-primary);
+}
+
+.carousel-track img {
+  display: block;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: 1.25rem;
+  margin: 0;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.88);
+}
+
+.dot {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+
+.dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #8a7b75;
+}
+
+.dot.active {
+  background: transparent;
+}
+
+.dot.active::before {
+  width: 20px;
+  background: var(--color-text);
+}
+
+/* Shared reading widths and generous, consistent page rhythm. */
+:is(.vuju-container, .vuju-container-start, .Lakki-container,
+.ansiomerkit-container, .pyt-kirja-container, .hakijalle-container,
+.kerhotoiminta-container, .Freshman-container, .event-container,
+.collab-container, .prev-hallitus, .aktiivi-container,
+.aktiivi-container-merkit, .jasenedut-container, .salaisuudet-page-content,
+.saannot-container, .kunnia-container, .seloste-container,
+.periaate-container, .yhteydenotto-container, .kansainvalisyys-container,
+.rekryt-container, .container, .hallitus, .toimarit, .hallihaku-container,
+.hallihaku-container-start) {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width)) !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:is(.vuju-container, .vuju-container-start, .Lakki-container,
+.ansiomerkit-container, .pyt-kirja-container, .hakijalle-container,
+.kerhotoiminta-container, .Freshman-container, .event-container,
+.collab-container, .prev-hallitus, .aktiivi-container,
+.aktiivi-container-merkit, .jasenedut-container, .saannot-container,
+.kunnia-container, .seloste-container, .periaate-container,
+.yhteydenotto-container, .kansainvalisyys-container, .rekryt-container,
+.hallitus, .toimarit, .hallihaku-container-start) {
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+
+:is(.vuju-container, .vuju-container-start, .Lakki-container,
+.ansiomerkit-container, .hakijalle-container, .kerhotoiminta-container,
+.Freshman-container, .event-container, .collab-container, .hallitus,
+.saannot-container, .seloste-container, .periaate-container,
+.kansainvalisyys-container, .yhteydenotto-container, .rekryt-container,
+.aktiivi-container, .hallihaku-container-start) > h1,
+.aktiivi-start h1 {
+  width: auto;
+  max-width: 18ch;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--page-title-size);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-align: left;
+}
+
+:is(.vuju-container, .Lakki-container, .kerhotoiminta-container,
+.Freshman-container, .collab-container, .pyt-kirja-container,
+.kunnia-container, .aktiivi-container, .jasenedut-container, .toimarit,
+.events, .diamond-partners) h2,
+.vuju-container-start .vuju-section h2,
+.periaate-container .event-conduct > h2,
+.event-container > h2 {
+  width: auto;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: left;
+}
+
+:is(.hakijalle-container, .kerhotoiminta-container, .Lakki-container,
+.periaate-container, .kansainvalisyys-container, .collab-container) h3 {
+  width: auto;
+  margin: 2rem 0 1rem;
+  padding: 0;
+  background: none;
+  font-size: 1.25rem;
+  text-align: left;
+}
+
+/* One restrained surface treatment replaces the old heavy black boxes. */
+:is(.Lakki-container p, .vuju-section, .vuju-container-start > p,
+.hakijalle-container p, .kerhotoiminta-container p, .Freshman-container p,
+.event-container p, .collab-container p, .kunnia-container p,
+.hallihaku-container-start p, .seloste-container-items, .saannot-container-items,
+.yhteydenottoSection, .kansainvalisyys-container p, .hallihaku-container p,
+.periaate-container p, .periaate-container ul, .aktiivi-start p,
+.rekry-card, .jasenedut-text, .login-container, .salaisuudet-page-content,
+.hallitus-pesti-info, .periaate-container .event-conduct-content-box,
+.collab-container-flex) {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-text);
+}
+
+:is(.Lakki-container p, .vuju-section, .vuju-container-start > p,
+.hakijalle-container p, .kerhotoiminta-container p, .Freshman-container p,
+.event-container p, .collab-container p, .kunnia-container p,
+.hallihaku-container-start p, .seloste-container-items, .saannot-container-items,
+.yhteydenottoSection, .kansainvalisyys-container p, .hallihaku-container p,
+.periaate-container p, .periaate-container ul, .aktiivi-start p,
+.rekry-card, .jasenedut-text, .hallitus-pesti-info,
+.periaate-container .event-conduct-content-box) {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  line-height: 1.75;
+}
+
+:is(.Freshman-container, .hakijalle-container, .yhteydenotto-container) a {
+  color: #99445a;
+}
+
+.periaate-container .event-conduct-content-box > :is(p, ul),
+.yhteydenottoSection p,
+.jasenedut-text p,
+.vuju-section p {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.periaate-container .event-conduct-content-box > ul {
+  padding-left: 1.25rem;
+}
+
+/* Homepage: a terminal-inspired introduction and open editorial sections. */
+.home-page > .container {
+  padding: clamp(2.5rem, 6vw, 6rem) 0;
+}
+
+.home-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4rem);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+  color: #fffdfa;
+  text-align: left;
+}
+
+.home-intro .terminal, .home-intro .typewrite {
+  position: relative;
+  z-index: 1;
+  margin-left: 0;
+  font-family: var(--font-mono);
+}
+
+.home-intro .terminal {
+  margin: 0 0 1rem;
+  color: #fbbebd;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.home-intro .typewrite {
+  max-width: 45rem;
+  color: #fffdfa;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.home-commands {
+  min-width: 0;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.home-commands h2 {
+  display: inline-block;
+  margin: 0;
+  padding: 0.16em 0.3em;
+  border-radius: 0.18em;
+  background: var(--color-primary);
+  color: var(--color-text);
+  font: 700 clamp(1.05rem, 1.5vw, 1.25rem)/1.35 var(--font-mono);
+  letter-spacing: -0.025em;
+}
+
+.home-page .home-commands-hint {
+  margin: 0.4rem 0 1rem;
+  color: var(--color-muted);
+  font: 400 0.85rem/1.5 var(--font-body);
+}
+
+main .home-commands-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .home-commands-list li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-commands-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.home-commands-list a:hover,
+.home-commands-list a:focus-visible {
+  border-color: #b66b7a;
+  background: #fbe0de;
+}
+
+.home-commands-list a:focus-visible {
+  outline-color: #a93e59;
+  outline-offset: 2px;
+}
+
+.home-command-name {
+  color: #87384e;
+  font: 700 0.85rem/1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.home-command-description {
+  grid-column: 1;
+  color: var(--color-muted);
+  font: 400 0.8rem/1.4 var(--font-body);
+}
+
+.home-command-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  color: #87384e;
+  font-size: 1.25rem;
+}
+
+@media (min-width: 1025px) {
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.8fr);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-commands-list a {
+    transition: none;
+  }
+}
+
+.events, .home-partners {
+  width: 100%;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.diamond-partners {
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.home-partners .diamond-partners h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.diamond-partners svg {
+  color: #d97783;
+  margin-bottom: 0.35rem;
+}
+
+.event-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  align-items: stretch;
+  width: 100%;
+  gap: 1.25rem;
+}
+
+.event-card {
+  width: 100%;
+  height: 100%;
+}
+
+.event-card-content {
+  min-height: 8.5rem;
+}
+
+.event-cards-container > .modal-overlay {
+  grid-column: 1 / -1;
+}
+
+.event-card, .event-card-skeleton {
+  max-width: none;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.event-card:hover {
+  border-color: #db9a9c;
+  box-shadow: var(--shadow-soft);
+}
+
+.event-card-content {
+  padding: 1.25rem;
+}
+
+.event-card-date {
+  background: #fbe0de;
+}
+
+.event-empty, .event-state {
+  width: 100%;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Committee sections are navigable, scannable pieces rather than one box. */
+.aktiivi-start p {
+  max-width: 58rem;
+  margin: 0 0 3rem;
+  font-size: 1.1rem;
+}
+
+.aktiivi-pestit {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.aktiivi-pestit .aktiivi-section > h2 {
+  width: auto;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  background: none;
+  text-align: left;
+}
+
+.aktiivi-pestit .aktiivi-role-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.aktiivi-pestit .aktiivi-role-list > li,
+.aktiivi-pestit .aktiivi-role-list > li:first-child,
+.aktiivi-pestit .aktiivi-role-list > li:last-child {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fffdfa;
+  overflow-wrap: anywhere;
+}
+
+.aktiivi-pestit .aktiivi-role-list > li > strong {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.aktiivi-pestit .aktiivi-role-list > li > p {
+  max-width: 60rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.aktiivi-pestit .toimarit-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+.aktiivi-pestit .toimari-card, .toimari-card, .tutor-card, .haku-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+.aktiivi-pestit .toimari-card {
+  padding: 1.25rem;
+}
+
+.aktiivi-pestit .toimari-card:hover, .toimari-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.aktiivi-consent {
+  margin: 2rem 0 0;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+  box-shadow: none;
+}
+
+.aktiivi-consent h3 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.aktiivit-button, .notfound-link, .login-container button,
+.event-card-button button, .pytkirja-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-text);
+  box-shadow: none;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.aktiivit-button:hover, .notfound-link:hover, .login-container button:hover,
+.event-card-button button:hover, .pytkirja-link:hover {
+  background: #f5aaa9;
+  color: var(--color-text);
+  transform: translateY(-2px);
+}
+
+.login-container {
+  width: min(calc(100% - 2 * var(--page-gutter)), 30rem);
+  margin: 4rem auto;
+  padding: clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-body);
+}
+
+.login-container input, select, textarea {
+  max-width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 1rem;
+  border: 1px solid #b6a8a2;
+  border-radius: var(--radius-sm);
+  background: #fffdfa;
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.modal-content {
+  width: min(90vw, 42rem);
+  max-height: 90vh;
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+}
+
+.collab-container-flex {
+  width: 100%;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.collab-container-flex h3 {
+  text-align: center;
+}
+
+.prev-hallitus h3, .prev-hallitus-info {
+  margin-left: 0;
+}
+
+.yhteydenotto-container .yhteydenotto-container {
+  width: 100% !important;
+  padding: 0;
+  margin-bottom: 3rem;
+}
+
+.question {
+  color: #98445e;
+}
+
+.section-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.section-content {
+  min-width: 0;
+}
+
+.section-navigation {
+  min-width: 0;
+}
+
+.section-navigation-desktop {
+  display: none;
+}
+
+.section-navigation-mobile {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-navigation-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.section-navigation-mobile summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--color-text);
+  font: 700 0.8rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.section-navigation-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.section-navigation-mobile summary:focus-visible {
+  outline: 3px solid #a93e59;
+  outline-offset: -3px;
+  border-radius: var(--radius-md);
+}
+
+.section-navigation-mobile summary::after {
+  content: '+';
+  color: #99445a;
+  font: 400 1.5rem/1 var(--font-mono);
+}
+
+.section-navigation-mobile[open] summary::after {
+  content: '−';
+}
+
+main .section-navigation .section-navigation-list {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  list-style: none;
+}
+
+main .section-navigation-mobile .section-navigation-list {
+  padding: 0 1.25rem 1rem;
+}
+
+main .section-navigation .section-navigation-list > li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  line-height: 1.4;
+}
+
+main .section-navigation .section-navigation-list a {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: 0.6rem 0.5rem;
+  border-radius: 6px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+main .section-navigation .section-navigation-list a::before {
+  content: '//';
+  color: #99445a;
+  font: 700 0.7rem/1.8 var(--font-mono);
+}
+
+main .section-navigation .section-navigation-list a:hover,
+main .section-navigation .section-navigation-list a:focus-visible {
+  background: #f9dedc;
+  color: var(--color-text);
+}
+
+@media (min-width: 1025px) {
+  .section-layout {
+    grid-template-columns: 20.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 3vw, 3rem);
+  }
+
+  .section-navigation {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    padding: 1rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-navigation-surface);
+    box-shadow: var(--shadow-soft);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d7aaa8 transparent;
+  }
+
+  .section-navigation-desktop {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.5rem;
+    border-left: 2px solid var(--color-primary);
+  }
+
+  main .section-navigation-desktop > h2 {
+    width: auto;
+    margin: 0 0 1rem;
+    padding: 0 0.5rem 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    background: none;
+    color: #99445a;
+    font: 700 0.75rem/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .section-navigation-mobile {
+    display: none;
+  }
+}
+
+main [id] {
+  scroll-margin-top: 2.5rem;
+}
+
+/* Main page titles use the same pink highlight without affecting card headings. */
+main h1:not(.header h1),
+main :is(.event-container, .jasenedut-container, .kunnia-container, .pyt-kirja-container, .login-container) > h2:first-child,
+main .collab-container > h2,
+main .prev-hallitus .section-content > div:first-child > h3 {
+  display: table;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.16em 0.3em;
+  border-radius: 0.18em;
+  background: var(--color-primary);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+main .collab-container > h2 {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.event-container {
+  padding-left: 0;
+}
+
+.notfound-container h1,
+.login-container h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Number reading surfaces rather than placing labels over their headings. */
+main :is(
+  .aktiivi-start > p,
+  .aktiivi-pestit .aktiivi-role-list > li,
+  .vuju-container-start > p,
+  .vuju-section,
+  .saannot-section,
+  .rekisteri-section,
+  .yhteydenottoSection,
+  .hallitus-page-contact,
+  .hallitus-pesti-info,
+  .jasenedut-text,
+  .event-container > p,
+  .Freshman-container .fuksi-leveys > p,
+  .hakijalle-container p,
+  .kerhotoiminta-container p,
+  .kansainvalisyys-container p,
+  .Lakki-container p,
+  .periaate-container p:not(.event-conduct-content-box p),
+  .periaate-container ul:not(.event-conduct-content-box ul),
+  .periaate-container .event-conduct-content-box
+) {
+  counter-increment: page-section;
+}
+
+main :is(
+  .aktiivi-start > p,
+  .aktiivi-pestit .aktiivi-role-list > li,
+  .vuju-container-start > p,
+  .vuju-section,
+  .saannot-section,
+  .rekisteri-section,
+  .yhteydenottoSection,
+  .hallitus-page-contact,
+  .hallitus-pesti-info,
+  .jasenedut-text,
+  .event-container > p,
+  .Freshman-container .fuksi-leveys > p,
+  .hakijalle-container p,
+  .kerhotoiminta-container p,
+  .kansainvalisyys-container p,
+  .Lakki-container p,
+  .periaate-container p:not(.event-conduct-content-box p),
+  .periaate-container ul:not(.event-conduct-content-box ul),
+  .periaate-container .event-conduct-content-box
+)::before {
+  content: '// ' counter(page-section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #9c5261;
+  font: 700 0.75rem/1.2 var(--font-mono);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.Freshman-container .fuksi-leveys {
+  width: 100%;
+}
+
+.Freshman-container .tutor-card {
+  flex-wrap: wrap;
+}
+
+.Freshman-container .tutor-info {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.Freshman-container .qa-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+
+.Freshman-container .header {
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 2rem 0 3rem;
+}
+
+.Freshman-container .header .container-info {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--color-surface-strong);
+  color: #fffdfa;
+}
+
+.Freshman-container .header .container-info h1 {
+  width: auto;
+  margin: 0 0 1rem;
+  padding: 0;
+  background: none;
+  color: var(--color-primary);
+  font: 700 0.9rem/1.5 var(--font-mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.Freshman-container .header .typewrite {
+  color: #fffdfa;
+  font: 400 1rem/1.7 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* A dark footer is the visual bookend to the terminal introduction. */
+.footer {
+  padding: clamp(3rem, 6vw, 5rem) 0 2rem;
+  background: var(--color-surface-strong);
+  color: #fffdfa;
+}
+
+.footer > .footer-content, .footer > .feedback-comms {
+  width: calc(100% - 2 * var(--page-gutter));
+}
+
+.footer-info h2 {
+  margin: 0 0 1.5rem;
+  color: var(--color-primary);
+  font: 700 1.5rem/1.2 var(--font-mono);
+}
+
+.footer-info p, .footer-nav a, .feedback p {
+  color: #d9ceca;
+}
+
+.footer-nav a:hover, .feedback a:hover {
+  color: var(--color-primary);
+}
+
+.footer-nav, .feedback {
+  line-height: 1.5;
+}
+
+.footer .footer-nav ul {
+  min-width: 0;
+  padding: 0;
+  gap: 0.75rem;
+}
+
+.footer .footer-nav h2 {
+  margin: 0 0 0.35rem;
+  font: 700 0.8rem/1.4 var(--font-mono);
+  letter-spacing: 0.03em;
+  overflow-wrap: normal;
+}
+
+.footer .footer-nav a {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.feedback-comms {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 253, 250, 0.18);
+}
+
+@media (max-width: 780px) {
+  .navigation-inner {
+    min-height: 66px;
+  }
+
+  .social {
+    display: none;
+  }
+
+  :is(.vuju-container, .vuju-container-start, .Lakki-container,
+  .ansiomerkit-container, .hakijalle-container, .kerhotoiminta-container,
+  .Freshman-container, .event-container, .collab-container, .hallitus,
+  .saannot-container, .seloste-container, .periaate-container,
+  .kansainvalisyys-container, .yhteydenotto-container, .rekryt-container,
+  .aktiivi-container, .hallihaku-container-start) > h1,
+  .aktiivi-start h1 {
+    width: fit-content;
+    margin: 0 0 1.25rem;
+    padding: 0.16em 0.3em;
+    font-size: var(--page-title-size);
+    text-align: left;
+  }
+
+  :is(.vuju-container, .Lakki-container, .kerhotoiminta-container,
+  .Freshman-container, .collab-container, .pyt-kirja-container,
+  .kunnia-container, .aktiivi-container, .jasenedut-container, .toimarit,
+  .events, .diamond-partners) h2,
+  .vuju-container-start .vuju-section h2,
+  .periaate-container .event-conduct > h2, .event-container > h2 {
+    margin: 0 0 1rem;
+    font-size: 1.65rem;
+    text-align: left;
+  }
+
+  .aktiivi-start p, .aktiivi-pestit .aktiivi-role-list > li > p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .aktiivi-pestit .aktiivi-officer-section {
+    margin-top: 0;
+  }
+
+  .aktiivi-pestit .toimarit-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+
+  .aktiivi-pestit .toimari-card {
+    padding: 1.25rem;
+  }
+
+  .aktiivi-pestit .toimari-image {
+    height: 10rem;
+    flex-basis: 10rem;
+  }
+
+  .aktiivi-pestit .toimari-image img {
+    width: 8rem;
+  }
+
+  .home-intro .typewrite {
+    font-size: 1rem !important;
+  }
+
+  .Freshman-container .header .container-info h1 {
+    font-size: 0.9rem;
+  }
+
+  .home-partners .diamond-partners h2 {
+    margin: 0;
+    text-align: center;
+  }
+
+  .footer > .footer-content > .footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .footer > .footer-content > .footer-nav {
+    grid-template-columns: 1fr;
+  }
+}
+
+main h1:not(.header h1),
+main :is(.event-container, .jasenedut-container, .kunnia-container, .pyt-kirja-container, .login-container) > h2:first-child,
+main .prev-hallitus .section-content > div:first-child > h3 {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* The honour gallery treats the guild's history as a living archive. */
+.honour-page-inner {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(4rem, 8vw, 7rem);
+}
+
+.honour-intro {
+  max-width: 46rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.honour-eyebrow,
+.honour-index {
+  font: 700 0.72rem/1.4 var(--font-mono);
+  letter-spacing: 0.09em;
+}
+
+.honour-eyebrow {
+  color: #854357;
+}
+
+main .honour-intro h1 {
+  margin: 0.7rem auto 1rem;
+  font-size: var(--page-title-size);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.honour-intro p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+}
+
+.honour-page .section-layout {
+  margin-top: 0;
+}
+
+.honour-section + .honour-section {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+.honour-section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.honour-section-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.honour-roll,
+.honour-description,
+.honour-founders,
+.honour-archive {
+  border-radius: var(--radius-lg);
+}
+
+.honour-roll {
+  overflow: hidden;
+  background: var(--color-surface-strong);
+  color: var(--color-surface);
+}
+
+.honour-roll-intro,
+.honour-description,
+.honour-founders-content {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.honour-index {
+  display: inline-block;
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  background: var(--color-primary);
+  color: var(--color-text);
+}
+
+.honour-roll-intro p,
+.honour-description p,
+.honour-founders-content > p {
+  max-width: 58ch;
+  margin: 1rem 0 0;
+  line-height: 1.7;
+}
+
+main .honour-member-list,
+main .honour-awards,
+main .honour-founders-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.honour-member-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 253, 250, 0.2);
+}
+
+.honour-member {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1.25rem clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid rgba(255, 253, 250, 0.2);
+}
+
+.honour-member:nth-child(odd) {
+  border-right: 1px solid rgba(255, 253, 250, 0.2);
+}
+
+.honour-member-name {
+  font-size: 1.1rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.honour-member-year {
+  color: var(--color-primary);
+  font: 600 0.75rem/1.4 var(--font-mono);
+}
+
+.honour-description {
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.honour-awards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.honour-award {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  box-shadow: var(--shadow-soft);
+}
+
+.honour-award img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--color-surface);
+}
+
+.honour-award-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem;
+}
+
+.honour-award-caption span {
+  width: fit-content;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-primary);
+  font: 700 0.75rem/1.4 var(--font-mono);
+}
+
+.honour-award-caption strong {
+  font-size: 1.05rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.honour-founders {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.honour-founders-image {
+  position: relative;
+  background: var(--color-surface-strong);
+}
+
+.honour-founders-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.honour-founders-image > span {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 5px;
+  background: var(--color-primary);
+  color: var(--color-text);
+  font: 700 0.8rem/1.4 var(--font-mono);
+}
+
+.honour-founders-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  margin-top: 1.5rem !important;
+}
+
+.honour-founders-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.honour-founders-list span {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.honour-archive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid #e8a9a8;
+  background: #fce2df;
+}
+
+.honour-archive p {
+  max-width: 40ch;
+  margin: 0.5rem 0 0;
+}
+
+.honour-archive a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-strong);
+  color: var(--color-background);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.honour-archive a:hover {
+  background: #63414b;
+}
+
+@media (max-width: 650px) {
+  .honour-member-list,
+  .honour-founders-list {
+    grid-template-columns: 1fr;
+  }
+
+  .honour-member:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .honour-awards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .honour-archive {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .honour-awards {
+    grid-template-columns: 1fr;
+  }
+}
+
+main h1:not(.header h1),
+main :is(.event-container, .jasenedut-container, .pyt-kirja-container, .login-container) > h2:first-child,
+main .prev-hallitus .section-content > div > h3 {
+  font-size: var(--page-title-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

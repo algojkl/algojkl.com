@@ -1,7 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
-import YhteydenottoSection from '../components/yhteydenotto/YhteydenottoSection'
+import SectionNavigation from '../common/SectionNavigation'
 import Kurssipalaute from '../components/yhteydenotto/Kurssipalaute'
 import SopoKopoLomake from '../components/yhteydenotto/SopoKopo'
 import YleinenPalaute from '../components/yhteydenotto/YleinenPalaute'
@@ -28,9 +28,15 @@ const YhteydenottoPage = () => {
         alt={t('pages.yhteydenotto.alt')}
       />
       <div className="yhteydenotto-container">
-        <Kurssipalaute />
-        <SopoKopoLomake />
-        <YleinenPalaute />
+        <SectionNavigation title={t('nav.links.forms')} items={[
+          { id: 'course-feedback', label: t('pages.yhteydenotto.course.title') },
+          { id: 'sopo-kopo', label: t('pages.sopokopo.title') },
+          { id: 'general-feedback', label: t('pages.yhteydenotto.general.title') },
+        ]}>
+        <div id="course-feedback"><Kurssipalaute /></div>
+        <div id="sopo-kopo"><SopoKopoLomake /></div>
+        <div id="general-feedback"><YleinenPalaute /></div>
+        </SectionNavigation>
       </div>
     </div>
   )

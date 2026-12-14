@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import usePageStarterImages from '../hooks/usePageStarterImages'
 
 /**
@@ -32,13 +33,21 @@ const HakijatPage = () => {
         alt={t('pages.hakijat.alt')}
       />
       <div className="hakijalle-container">
+        <h1>{t('pages.hakijat.alt')}</h1>
         <p>
           {t('pages.hakijat.intro')}{' '}
           <strong>{t('pages.hakijat.degreeProgrammes')}</strong>
         </p>
 
+        <SectionNavigation title={t('pages.hakijat.alt')} items={[
+          ...tutkinnot.map((tutkinto, index) => ({
+            id: `programme-${index + 1}`,
+            label: tutkinto.title,
+          })),
+          { id: 'about-algo', label: t('pages.hakijat.aboutTitle') },
+        ]}>
         {tutkinnot.map((tutkinto, idx) => (
-          <div key={idx}>
+          <div key={idx} id={`programme-${idx + 1}`}>
             <h3>{tutkinto.title}</h3>
             <ul>
               {tutkinto.ohjelmat.map((ohjelma, j) => (
@@ -63,8 +72,9 @@ const HakijatPage = () => {
           </div>
         ))}
 
-        <h3>{t('pages.hakijat.aboutTitle')}</h3>
+        <h3 id="about-algo">{t('pages.hakijat.aboutTitle')}</h3>
         <p>{t('pages.hakijat.aboutDescription')}</p>
+        </SectionNavigation>
       </div>
     </div>
   )

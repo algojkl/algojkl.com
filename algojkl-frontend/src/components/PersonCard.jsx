@@ -15,11 +15,10 @@ const PersonCard = ({ name, year, image, list }) => {
 
   if (list) {
     return (
-      <ul className="kunniajasenet">
-        <li>
-          {name} {year && <i>({t('pages.personCard.named', { year })})</i>}
-        </li>
-      </ul>
+      <li className="honour-member">
+        <span className="honour-member-name">{name}</span>
+        {year && <span className="honour-member-year">{t('pages.personCard.named', { year })}</span>}
+      </li>
     )
   }
 

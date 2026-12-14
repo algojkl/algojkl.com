@@ -167,7 +167,7 @@ body {
 
 .Lakki-container p,
 .vuju-section,
-.vuju-container-start p,
+.vuju-container-start > p,
 .hakijalle-container p,
 .kerhotoiminta-container p,
 .Freshman-container p,
@@ -1482,9 +1482,9 @@ body.modal-open {
 .dropdown-content {
   position: absolute;
   top: 100%;
-  left: 0;
+  left: -6rem;
   box-sizing: border-box;
-  width: min(640px, calc(100vw - 2rem));
+  width: min(760px, calc(100vw - 2rem));
   gap: 0.75rem;
   padding: 1rem;
   border-radius: 8px;
@@ -1754,12 +1754,15 @@ body.modal-open {
   text-align: center;
 }
 
+.hallitus {
+  padding-inline: 0;
+}
+
 .hallitus-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .toimarit-grid {
@@ -1778,28 +1781,21 @@ body.modal-open {
 .hallitus-card {
   display: flex;
   width: 100%;
-  max-width: 19rem;
   min-width: 0;
   flex-direction: column;
-  justify-self: center;
   overflow: hidden;
-  border: 1px solid rgba(50, 44, 43, 0.14);
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   background: var(--color-background);
   text-align: left;
-  box-shadow: 0 4px 14px rgba(50, 44, 43, 0.08);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.hallitus-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(50, 44, 43, 0.12);
+  box-shadow: var(--shadow-soft);
 }
 
 .hallitus-image-container {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  padding: 0.75rem 0.75rem 0;
   background: var(--color-surface);
 }
 
@@ -1809,6 +1805,7 @@ body.modal-open {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
 .hallitus-info {
@@ -1816,18 +1813,17 @@ body.modal-open {
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.65rem;
-  padding: 1rem;
+  gap: 0.55rem;
+  padding: 1.4rem;
 }
 
 .hallitus-info h2 {
-  overflow: hidden;
   margin: 0;
   color: var(--color-text-strong);
-  font-size: 1.1rem;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
 }
 
 .hallitus-info p {
@@ -1838,38 +1834,21 @@ body.modal-open {
 }
 
 .hallitus-info .hallitus-role {
-  display: -webkit-box;
-  box-sizing: border-box;
-  width: 100%;
-  overflow: hidden;
-  padding: 0.45rem 0.6rem;
-  border-left: 3px solid var(--color-primary);
-  border-radius: 4px;
-  background: var(--color-primary-strong);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
   color: var(--color-text-strong);
   font-size: 0.84rem;
   font-weight: 700;
   line-height: 1.4;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
 }
 
 .hallitus-info .hallitus-secondary-role {
-  display: -webkit-box;
-  box-sizing: border-box;
-  width: 100%;
-  overflow: hidden;
-  padding: 0.45rem 0.6rem;
-  border-left: 3px solid var(--color-primary);
-  border-radius: 4px;
-  background: var(--color-surface);
-  color: var(--color-text-strong);
-  font-size: 0.82rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
   line-height: 1.4;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
 }
 
 .hallitus-page-contact {
@@ -1901,22 +1880,20 @@ body.modal-open {
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
-  margin-top: 0.2rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid rgba(50, 44, 43, 0.12);
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 .hallitus-card-contact.is-empty {
-  visibility: hidden;
+  display: none;
 }
 
 .hallitus-card-contact .hallitus-telegram {
-  display: inline-flex;
+  display: flex;
   max-width: 100%;
   align-items: baseline;
-  gap: 0.3rem;
-  box-sizing: border-box;
-  padding: 0.35rem 0.55rem;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.4rem;
   color: var(--color-text-strong);
   font-size: 0.8rem;
   line-height: 1.35;
@@ -1925,45 +1902,29 @@ body.modal-open {
 
 .hallitus-telegram-label {
   flex: 0 0 auto;
+  color: var(--color-muted);
   font-weight: 700;
 }
 
 .hallitus-telegram-value {
-  display: -webkit-box;
   min-width: 0;
-  overflow: hidden;
   overflow-wrap: anywhere;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
 }
 
 .hallitus-card-contact a {
-  display: -webkit-box;
   width: fit-content;
   max-width: 100%;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: 0.35rem 0.55rem;
-  color: var(--color-text-strong);
+  color: #99445a;
   font-size: 0.84rem;
+  font-weight: 650;
   line-height: 1.4;
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-underline-offset: 2px;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  text-underline-offset: 0.2em;
 }
 
 .hallitus-card-contact a:hover {
-  text-decoration: underline;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hallitus-card {
-    transition: none;
-  }
+  color: var(--color-text);
 }
 
 .hallitus-pesti-info {

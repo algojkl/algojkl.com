@@ -1,8 +1,10 @@
 import olli from '../images/olli.png'
 import niko from '../images/Niko.jpg'
 import leevi from '../images/leevi.jpeg'
+import tuomas from '../images/tuomas.jpg'
 
 export const vuodenAlgolaiset = [
+  { year: 2026, name: 'Tuomas Haverinen', image: tuomas },
   { year: 2025, name: 'Leevi Kopakkala', image: leevi },
   { year: 2024, name: 'Olli Terävä', image: olli },
   { year: 2023, name: 'Niko Iljin', image: niko },

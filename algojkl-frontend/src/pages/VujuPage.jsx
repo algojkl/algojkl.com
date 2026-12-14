@@ -2,6 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import ReactMarkdown from 'react-markdown'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import usePageStarterImages from '../hooks/usePageStarterImages'
 /**
  *  Vujut-sivu
@@ -31,14 +32,17 @@ const Vujut = () => {
       <div className="vuju-container-start">
         <h1>{vujuContent.title}</h1>
         <ReactMarkdown>{vujuContent.intro}</ReactMarkdown>
-      </div>
-      <div className="vuju-container">
+        <SectionNavigation title={vujuContent.title} items={vujuContent.sections.map((section, index) => ({
+          id: `festivities-${index + 1}`,
+          label: section.heading,
+        }))}>
         {vujuContent.sections.map((section, idx) => (
-          <div key={idx} className="vuju-section">
+          <div key={idx} className="vuju-section" id={`festivities-${idx + 1}`}>
             <h2>{section.heading}</h2>
             <ReactMarkdown>{section.text}</ReactMarkdown>
           </div>
         ))}
+        </SectionNavigation>
       </div>
     </div>
   )

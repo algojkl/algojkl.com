@@ -40,6 +40,15 @@ npm run lint
 npm run build
 ```
 
+The frontend's shared visual tokens and cross-page treatments are in
+`algojkl-frontend/src/design.css`, loaded after the existing component styles.
+Use these tokens when extending the interface so that new pages retain Algo's
+cream, pink, and charcoal visual identity.
+Long pages can use `algojkl-frontend/src/common/SectionNavigation.jsx` for
+in-page links and wrap their section content in the component; provide a
+translated page title, give each destination a stable, language-independent
+`id`, and provide translated labels through the existing localization files.
+
 ## Docker
 
 Install Docker Engine and **Docker Compose V2** (`docker compose`). The legacy
