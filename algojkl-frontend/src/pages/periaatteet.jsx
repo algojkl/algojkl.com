@@ -1,5 +1,7 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import ToimintaInfo from '../components/periaatteet/ToimintaInfo'
 import TurvallisemmanTilanPeriaatteet from '../components/periaatteet/TTPeriaatteet'
 import TapahtumienKayttaytymissannot from '../components/periaatteet/TapahtumienKayttaytymissannot'
@@ -17,6 +19,7 @@ import usePageStarterImages from '../hooks/usePageStarterImages'
  */
 
 const PeriaatteetPage = () => {
+  const { t } = useTranslation('common')
   const starterImages = usePageStarterImages('periaatteet')
 
   return (
@@ -28,9 +31,15 @@ const PeriaatteetPage = () => {
       />
       <div className="periaate-container">
         <ToimintaInfo />
-        <TurvallisemmanTilanPeriaatteet />
-        <Yhdenvertaisuus />
-        <TapahtumienKayttaytymissannot />
+        <SectionNavigation title={t('nav.links.principles')} items={[
+          { id: 'values-and-safety', label: t('pages.periaatteet.valuesTitle') },
+          { id: 'equality', label: t('pages.periaatteet.equalityTitle') },
+          { id: 'event-conduct', label: t('pages.periaatteet.eventConduct.title') },
+        ]}>
+        <div id="values-and-safety"><TurvallisemmanTilanPeriaatteet /></div>
+        <div id="equality"><Yhdenvertaisuus /></div>
+        <div id="event-conduct"><TapahtumienKayttaytymissannot /></div>
+        </SectionNavigation>
       </div>
     </div>
   )

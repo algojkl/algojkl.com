@@ -47,7 +47,7 @@ const Carousel = () => {
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
       >
         {photos.map((photo, index) => (
-          <CarouselSlide key={index} photo={photo} />
+          <CarouselSlide key={index} photo={photo} index={index} />
         ))}
       </div>
       <CarouselDots

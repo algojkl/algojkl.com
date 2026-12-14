@@ -1,5 +1,7 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import JuhlanauhaMerkit from '../components/ohjesäännöt/JuhlanauhaMerkit'
 import Haalarietiketti from '../components/ohjesäännöt/Haalarietiketti'
 import Teekkari from '../components/ohjesäännöt/Teekkari'
@@ -17,6 +19,7 @@ import usePageStarterImages from '../hooks/usePageStarterImages'
  *
  */
 const Merkit = () => {
+  const { t } = useTranslation('common')
   const starterImages = usePageStarterImages('ohjesaannot')
 
   return (
@@ -27,9 +30,15 @@ const Merkit = () => {
         alt="Kerhotoiminta"
       />
       <div className="Lakki-container">
-        <JuhlanauhaMerkit />
-        <Teekkari />
-        <Haalarietiketti />
+        <SectionNavigation title={t('nav.links.guidelines')} items={[
+          { id: 'ribbons', label: t('pages.ohjesaannot.title') },
+          { id: 'teekkari', label: t('pages.ohjesaannot.teekkari.title') },
+          { id: 'overalls', label: t('pages.ohjesaannot.haalarietiketti.title') },
+        ]}>
+        <div id="ribbons"><JuhlanauhaMerkit /></div>
+        <div id="teekkari"><Teekkari /></div>
+        <div id="overalls"><Haalarietiketti /></div>
+        </SectionNavigation>
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import Vaihtovuosi from '../components/kansainvalisyys/Vaihtovuosi'
 import Vaihtovinkit from '../components/kansainvalisyys/Vaihtovinkit'
 import VaihtoOhjelmat from '../components/kansainvalisyys/VaihtoOhjelmat'
@@ -33,11 +34,19 @@ const KansainvalisyysPage = () => {
       />
       <div className="kansainvalisyys-container">
         <h1>{t('pages.kansainvalisyys.title')}</h1>
-        <Vaihtovuosi />
-        <Vaihtovinkit />
-        <VaihtoOhjelmat />
-        <Sivustot />
-        <Kielitodistukset />
+        <SectionNavigation title={t('pages.kansainvalisyys.title')} items={[
+          { id: 'exchange-year', label: t('pages.kansainvalisyys.yearClockTitle') },
+          { id: 'exchange-tips', label: t('pages.kansainvalisyys.tips.title') },
+          { id: 'exchange-programmes', label: t('pages.international.title') },
+          { id: 'exchange-sites', label: t('pages.kansainvalisyys.sites.title') },
+          { id: 'language-certificates', label: t('pages.kansainvalisyys.languageCertificates.title') },
+        ]}>
+        <div id="exchange-year"><Vaihtovuosi /></div>
+        <div id="exchange-tips"><Vaihtovinkit /></div>
+        <div id="exchange-programmes"><VaihtoOhjelmat /></div>
+        <div id="exchange-sites"><Sivustot /></div>
+        <div id="language-certificates"><Kielitodistukset /></div>
+        </SectionNavigation>
       </div>
     </div>
   )

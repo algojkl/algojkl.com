@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import Panu from '../components/simple'
 import TutorList from '../components/Tutorlist'
 import Typewriter from '../components/Typewriter'
@@ -46,6 +47,13 @@ const Fuksit = () => {
       />
       <div className="Freshman-container">
         <h1>{t('pages.fuksit.title')}</h1>
+        <SectionNavigation title={t('pages.fuksit.title')} items={[
+          { id: 'before-studies', label: t('pages.fuksit.beforeStudiesTitle') },
+          { id: 'study-start', label: t('pages.fuksit.studyStartTitle') },
+          { id: 'guild-activity', label: t('pages.fuksit.guildActivityTitle') },
+          { id: 'membership', label: t('pages.fuksit.membershipTitle') },
+          { id: 'tutors', label: t('pages.fuksit.tutorTitle') },
+        ]}>
         <div className="fuksi-leveys">
           <div className="header">
             <div className="container-info">
@@ -58,7 +66,7 @@ const Fuksit = () => {
             <Panu />
           </div>
 
-          <h2>{t('pages.fuksit.beforeStudiesTitle')}</h2>
+          <h2 id="before-studies">{t('pages.fuksit.beforeStudiesTitle')}</h2>
           <ul>
             {beforeStudies.map((item, idx) => (
               <li key={idx}>
@@ -84,25 +92,26 @@ const Fuksit = () => {
           </p>
           <br />
 
-          <h2>{t('pages.fuksit.studyStartTitle')}</h2>
+          <h2 id="study-start">{t('pages.fuksit.studyStartTitle')}</h2>
           {studyStart.map((text, idx) => (
             <p key={idx}>{text}</p>
           ))}
 
-          <h2>{t('pages.fuksit.guildActivityTitle')}</h2>
+          <h2 id="guild-activity">{t('pages.fuksit.guildActivityTitle')}</h2>
           {guildActivity.map((text, idx) => (
             <p key={idx}>{text}</p>
           ))}
 
-          <h2>{t('pages.fuksit.membershipTitle')}</h2>
+          <h2 id="membership">{t('pages.fuksit.membershipTitle')}</h2>
           {membership.map((text, idx) => (
             <p key={idx}>{text}</p>
           ))}
-          <h2>{t('pages.fuksit.tutorTitle')}</h2>
+          <h2 id="tutors">{t('pages.fuksit.tutorTitle')}</h2>
           <p>{t('pages.fuksit.tutorNote')}</p>
           <br />
           <TutorList tutorit={data?.tutorit} />
         </div>
+        </SectionNavigation>
       </div>
     </div>
   )

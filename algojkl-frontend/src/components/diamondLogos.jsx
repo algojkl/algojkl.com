@@ -15,7 +15,7 @@ const DiamondCollabs = () => {
             {collab.logo && (
               <img
                 src={collab.logo.fields.file.url}
-                alt={`Logo of ${collab.diamondCollabTitle}`}
+                alt={collab.logo.fields.title || collab.url}
                 className="collab-logo"
                 loading="lazy"
                 decoding="async"

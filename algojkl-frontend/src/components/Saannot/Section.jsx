@@ -36,9 +36,9 @@ const renderContent = (item, idx) => {
   return null
 }
 
-const Section = ({ title, content }) => {
+const Section = ({ id, title, content }) => {
   return (
-    <div className="saannot-section">
+    <div className="saannot-section" id={id}>
       <h2>{title}</h2>
       <div className="saannot-content">
         {Array.isArray(content)

@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import StarterImage from '../common/StarterImage'
+import SectionNavigation from '../common/SectionNavigation'
 import usePageStarterImages from '../hooks/usePageStarterImages'
 
 import KerhotSection from '../components/Kerhotoiminta/KerhotSection'
@@ -37,9 +38,15 @@ const KerhotoimintaPage = () => {
         <h1>{t('pages.kerhotoiminta.title')}</h1>
         <p>{t('pages.kerhotoiminta.intro')}</p>
 
-        <KerhotSection kerhot={kerhot} />
-        <NewClubSection newClub={newClub} />
-        <SupportSection support={support} />
+        <SectionNavigation title={t('pages.kerhotoiminta.title')} items={[
+          { id: 'clubs', label: t('pages.kerhotoiminta.sectionTitle') },
+          { id: 'new-club', label: newClub.title },
+          { id: 'club-support', label: support.title },
+        ]}>
+        <div id="clubs"><KerhotSection kerhot={kerhot} /></div>
+        <div id="new-club"><NewClubSection newClub={newClub} /></div>
+        <div id="club-support"><SupportSection support={support} /></div>
+        </SectionNavigation>
       </div>
     </div>
   )

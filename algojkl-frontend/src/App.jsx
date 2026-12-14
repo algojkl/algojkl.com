@@ -4,6 +4,7 @@ import { NavBar, Footer } from './components'
 import PageMetadata from './components/PageMetadata'
 import { pageRoutes } from './pageRoutes'
 import './App.css'
+import './design.css'
 
 function App() {
   const { t } = useTranslation('common')
